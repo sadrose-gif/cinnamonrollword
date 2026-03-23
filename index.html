@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinnamoroll's Dreamy World</title>
+    <style>
+        :root {
+            --sky-blue: #b3e5fc;
+            --cinnamo-white: #ffffff;
+            --soft-pink: #f8bbd0;
+            --deep-blue: #5c6bc0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--sky-blue);
+            color: #444;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background: linear-gradient(to bottom, #b3e5fc 0%, #e1f5fe 100%);
+            min-height: 100vh;
+        }
+
+        /* Background Decorations */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            color: white;
+            font-size: 30px;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .cloud {
+            position: fixed;
+            background: white;
+            width: 150px;
+            height: 50px;
+            border-radius: 50px;
+            z-index: 0;
+            opacity: 0.8;
+            filter: blur(5px);
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header img {
+            width: 250px;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+            transition: transform 0.3s;
+        }
+
+        header img:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        h1 {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            font-size: 3em;
+            margin-top: 10px;
+        }
+
+        /* Tabs Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto 50px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            border: none;
+            background: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--deep-blue);
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .tab-btn.active {
+            background: var(--deep-blue);
+            color: white;
+        }
+
+        /* Content Sections */
+        .tab-content {
+            display: none;
+            line-height: 1.6;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fact-card {
+            background: #fff;
+            border-left: 5px solid var(--sky-blue);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+        }
+
+        .merch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars" id="stars-container"></div>
+    <div class="cloud" style="top: 10%; left: 5%;"></div>
+    <div class="cloud" style="top: 40%; right: 10%;"></div>
+    <div class="cloud" style="top: 70%; left: 15%;"></div>
+
+    <header>
+        <img src="https://sanrio.mmdbfiles.com/assets/images/c/character_profile_cinnamoroll.png" alt="Cinnamoroll">
+        <h1>Cinnamoroll's Corner</h1>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab(event, 'about')">About Him</button>
+            <button class="tab-btn" onclick="openTab(event, 'history')">History</button>
+            <button class="tab-btn" onclick="openTab(event, 'games')">Games & Media</button>
+            <button class="tab-btn" onclick="openTab(event, 'merch')">Shop & Merch</button>
+            <button class="tab-btn" onclick="openTab(event, 'facts')">Fun Facts</button>
+            <button class="tab-btn" onclick="openTab(event, 'credits')">Credits</button>
+        </div>
+
+        <div id="about" class="tab-content active">
+            <h2>Who is Cinnamoroll?</h2>
+            <p>Cinnamoroll is a chubby white puppy with long ears that enable him to fly. He has blue eyes, pink cheeks, and a plump and curly tail that resembles a cinnamon roll!</p>
+            <p><strong>Born:</strong> March 6th on a cloud far up in the sky.</p>
+            <p><strong>Personality:</strong> He is quite shy but very friendly. He lives at Café Cinnamon where he naps on customers' laps.</p>
+        </div>
+
+        <div id="history" class="tab-content">
+            <h2>The Origin Story</h2>
+            <p><strong>When was he made?</strong> Cinnamoroll was created by Miyuki Okumura for Sanrio in <strong>2001</strong>.</p>
+            <p><strong>Why was he made?</strong> He was designed to be a "healing" character—someone soft and soothing to look at for comfort and sweetness.</p>
+        </div>
+
+        <div id="games" class="tab-content">
+            <h2>Games & Videos</h2>
+            <ul>
+                <li><strong>Hello Kitty Island Adventure:</strong> A major resident on the island!</li>
+                <li><strong>Roblox (My Hello Kitty Cafe):</strong> You can hire him to work at your cafe!</li>
+                <li><strong>Cinnamoroll: The Movie (2007):</strong> His official big screen debut.</li>
+            </ul>
+        </div>
+
+        <div id="merch" class="tab-content">
+            <h2>Shop & Merch</h2>
+            <div class="merch-grid">
+                <div class="fact-card">🧸 Plushes</div>
+                <div class="fact-card">🎒 Stationery</div>
+                <div class="fact-card">👕 Apparel</div>
+            </div>
+            <p><strong>Where to buy:</strong> Official Sanrio Stores, Hot Topic, and JapanLA.</p>
+        </div>
+
+        <div id="facts" class="tab-content">
+            <h2>Fun Facts!</h2>
+            <div class="fact-card">⭐ He can fly by flapping his huge ears.</div>
+            <div class="fact-card">⭐ His favorite food is warm, fresh cinnamon rolls.</div>
+            <div class="fact-card">⭐ He is officially a puppy, not a rabbit!</div>
+        </div>
+
+        <div id="credits" class="tab-content">
+            <h2>Site Credits</h2>
+            <div class="fact-card">
+                <p><strong>Created by:</strong> Elmedin Muslimovic</p>
+                <p><strong>Level:</strong> Student of 9th grade</p>
+                <p><strong>Instagram:</strong> <a href="https://instagram.com/asleepsweetheart" target="_blank" style="color: var(--deep-blue); text-decoration: none; font-weight: bold;">@asleepsweetheart</a></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2024 Cinnamoroll Fan Page | Made by Elmedin</p>
+    </footer>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.className += " active";
+        }
+
+        const starsContainer = document.getElementById('stars-container');
+        for (let i = 0; i < 35; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.innerHTML = '★';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            star.style.fontSize = (Math.random() * 25 + 15) + 'px';
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>
